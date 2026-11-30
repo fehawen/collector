@@ -4,9 +4,7 @@
   "description": "Browser-based evidence collection for web applications.",
   "license": "ISC",
   "type": "module",
-  "bin": {
-    "collector": "./dist/collector.js"
-  },
+  "bin": "./dist/collector.js",
   "engines": {
     "node": ">=22"
   },
