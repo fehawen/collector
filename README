@@ -39,6 +39,22 @@ Artifact files are content-addressed using SHA-256.  Identical bytes encountered
 multiple times during a run are stored only once, while artifacts.jsonl
 preserves every observation of those bytes.
 
+Export a saved run to reconnoisseur [1] schema-version 1 JSONL:
+
+    node scripts/export-jsonl.js runs/<run-id> > inventory.jsonl
+
+The export writes one record per observed HTTP(S) URL.  Evidence includes page
+observations, response resource types, status codes, content types and headers,
+and run-relative paths to preserved artifacts.  collector records time at run
+level, so each evidence entry uses the manifest start time for observed_at.
+domain is the most specific configured target hostname matching the URL
+hostname, or the URL hostname itself for third-party resources.
+
+The export omits page HTML, titles, and artifact bytes.  It strips URL fragments
+and credentials and retains query strings.  Response headers are exported as
+[name, value] pairs with their recorded values, including any set-cookie values.
+Missing observation, response, or artifact logs are treated as empty.
+
 Page traversal uses an explicit work queue.  Discovered URLs are canonicalized
 before being queued, and configured scope rules are applied before pages are
 processed.
@@ -69,3 +85,5 @@ structured output.  The implementation favors simple control flow, observable
 state and independently testable components.
 
 See docs/ for the project's design philosophy and architectural decisions.
+
+[1] https://github.com/fehawen/reconnoisseur
