@@ -11,7 +11,9 @@
         ],
         "exclude": [
             "bar.example.com",
-            "baz.example.com"
+            "baz.example.com",
+            "*/foobar/*",
+            "*/foo-bar/*"
         ]
     },
     "headers": {

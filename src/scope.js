@@ -9,6 +9,17 @@ export function isInScope(url, target) {
 }
 
 export function createScope({ include = [], exclude = [] }) {
+    const excludedHosts = []
+    const excludedSubstrings = []
+
+    for (const pattern of exclude) {
+        if (pattern.length > 2 && pattern.startsWith('*') && pattern.endsWith('*')) {
+            excludedSubstrings.push(pattern.slice(1, -1))
+        } else {
+            excludedHosts.push(pattern)
+        }
+    }
+
     function match(hostname, pattern) {
         if (pattern.startsWith('*.')) {
             const suffix = pattern.slice(2)
@@ -28,7 +39,7 @@ export function createScope({ include = [], exclude = [] }) {
 
     return {
         isAllowed(url) {
-            const hostname = new URL(url).hostname
+            const { hostname, pathname } = new URL(url)
 
             let includeSpecificity = 0
             let excludeSpecificity = 0
@@ -40,19 +51,19 @@ export function createScope({ include = [], exclude = [] }) {
                 )
             }
 
-            for (const pattern of exclude) {
+            for (const pattern of excludedHosts) {
                 excludeSpecificity = Math.max(
                     excludeSpecificity,
                     match(hostname, pattern)
                 )
             }
 
-            if (includeSpecificity === 0) {
-                return false
-            }
-
-            return includeSpecificity > excludeSpecificity
+            return (
+                includeSpecificity > excludeSpecificity &&
+                !excludedSubstrings.some(substring =>
+                    hostname.includes(substring) || pathname.includes(substring)
+                )
+            )
         }
     }
 }
-

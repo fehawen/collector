@@ -59,6 +59,23 @@ Page traversal uses an explicit work queue.  Discovered URLs are canonicalized
 before being queued, and configured scope rules are applied before pages are
 processed.
 
+Scope includes accept exact hostnames and subdomain wildcards such as
+*.example.com.  Scope excludes also accept rules with a wildcard at each end.
+These rules override any hostname include and match the literal, case-sensitive
+text between the wildcards in either the hostname or the URL pathname.
+
+    *foobar*      Matches portal.foobar.example.com and
+                  /blog/updated-foobar-terms/latest-news.
+    *.foobar.*    Requires dots on both sides of foobar. Matches
+                  foo.foobar.example.com, foo.bar.foobar.example.com,
+                  and /docs/example.foobar.html.
+    */foo-bar/*   Requires slashes on both sides of foo-bar. Matches
+                  /foo-bar/ and /products/foo-bar/catalog.
+
+Query strings and fragments are ignored.  These rules control which page URLs
+collector queues.  Redirects and browser-generated requests can still reach
+excluded URLs.
+
 Configuration is supplied through a versioned JSON configuration file:
 
     collector --config <file>
