@@ -1,5 +1,6 @@
 {
     "version": 1,
+    "chromiumPath": "/usr/local/bin/chrome",
     "targets": [
         "https://example.com",
         "https://foo.example.com"

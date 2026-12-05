@@ -7,6 +7,7 @@ export async function loadConfig(file) {
     const config = JSON.parse(content)
 
     validateConfig(config)
+    await validateChromiumPath(config, configPath)
     await validateSession(config, configPath)
 
     return config
@@ -188,4 +189,40 @@ async function validateSession(config, configPath) {
     }
 
     session.authState = authStatePath
+}
+
+async function validateChromiumPath(config, configPath) {
+    if (config.chromiumPath === undefined) {
+        return
+    }
+
+    if (
+        typeof config.chromiumPath !== 'string' ||
+        config.chromiumPath.trim().length === 0
+    ) {
+        throw new Error(
+            'Invalid configuration: chromiumPath must be a non-empty string'
+        )
+    }
+
+    const chromiumPath = path.resolve(
+        path.dirname(configPath),
+        config.chromiumPath
+    )
+
+    try {
+        const stat = await fs.stat(chromiumPath)
+
+        if (!stat.isFile()) {
+            throw new Error('not a regular file')
+        }
+
+        await fs.access(chromiumPath, fs.constants.X_OK)
+    } catch (error) {
+        throw new Error(
+            `Invalid configuration: cannot execute chromiumPath: ${chromiumPath} (${error.message})`
+        )
+    }
+
+    config.chromiumPath = chromiumPath
 }

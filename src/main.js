@@ -32,7 +32,7 @@ async function main() {
     printBanner()
 
     const run = await createRun(config.targets, options.output)
-    const browser = await launchBrowser()
+    const browser = await launchBrowser(config.chromiumPath)
 
     let context
 

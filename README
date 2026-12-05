@@ -95,6 +95,12 @@ file uses Playwright storage-state format, with additional sessionStorage data
 captured by generate-auth-state.  Relative paths are resolved relative to the
 configuration file.
 
+An optional top-level chromiumPath string selects a custom Chromium executable,
+for example "/usr/local/bin/chrome".  Relative paths are resolved relative to
+the configuration file.  If omitted, Playwright uses its default browser.
+A custom executable must be compatible with Playwright.  On OpenBSD, Playwright
+itself may still require platform compatibility patches.
+
 See config.example.json for configuration example.
 
 collector is built from small, focused modules with explicit data flow and

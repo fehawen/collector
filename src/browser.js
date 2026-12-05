@@ -1,8 +1,9 @@
 import { chromium } from 'playwright'
 
-export async function launchBrowser() {
+export async function launchBrowser(chromiumPath) {
     return await chromium.launch({
         headless: true,
+        executablePath: chromiumPath,
     })
 }
 
