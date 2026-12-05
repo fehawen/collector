@@ -215,7 +215,7 @@ __metadata:
   resolution: "collector@workspace:."
   dependencies:
     esbuild: "npm:^0.28.2"
-    playwright: "npm:^1.62.1"
+    playwright: "npm:1.62.1"
   bin:
     collector: ./dist/collector.js
   languageName: unknown
@@ -432,7 +432,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:^1.62.1":
+"playwright@npm:1.62.1":
   version: 1.62.1
   resolution: "playwright@npm:1.62.1"
   dependencies:

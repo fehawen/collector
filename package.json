@@ -14,7 +14,7 @@
     "generate-auth-state": "node scripts/generate-auth-state.js"
   },
   "dependencies": {
-    "playwright": "^1.62.1"
+    "playwright": "1.62.1"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
