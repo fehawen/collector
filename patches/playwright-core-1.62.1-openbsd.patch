@@ -1,0 +1,29 @@
+--- a/node_modules/playwright-core/lib/coreBundle.js
++++ b/node_modules/playwright-core/lib/coreBundle.js
+@@ -32813,7 +32813,7 @@
+       }
+     };
+     defaultCacheDirectory = (() => {
+-      if (process.platform === "linux")
++      if (process.platform === "linux" || process.platform === "openbsd")
+         return process.env.XDG_CACHE_HOME || import_path20.default.join(import_os8.default.homedir(), ".cache");
+       if (process.platform === "darwin")
+         return import_path20.default.join(import_os8.default.homedir(), "Library", "Caches");
+@@ -52226,7 +52226,7 @@
+       }
+     };
+     defaultCacheDirectory2 = (() => {
+-      if (process.platform === "linux")
++      if (process.platform === "linux" || process.platform === "openbsd")
+         return process.env.XDG_CACHE_HOME || import_path34.default.join(import_os17.default.homedir(), ".cache");
+       if (process.platform === "darwin")
+         return import_path34.default.join(import_os17.default.homedir(), "Library", "Caches");
+@@ -70328,7 +70328,7 @@
+       if (process.env.PWTEST_DAEMON_SESSION_DIR)
+         return process.env.PWTEST_DAEMON_SESSION_DIR;
+       let localCacheDir;
+-      if (process.platform === "linux")
++      if (process.platform === "linux" || process.platform === "openbsd")
+         localCacheDir = process.env.XDG_CACHE_HOME || import_path56.default.join(import_os22.default.homedir(), ".cache");
+       if (process.platform === "darwin")
+         localCacheDir = import_path56.default.join(import_os22.default.homedir(), "Library", "Caches");

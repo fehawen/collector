@@ -103,6 +103,21 @@ itself may still require platform compatibility patches.
 
 See config.example.json for configuration example.
 
+Playwright does not officially support OpenBSD.  collector can, however, run
+natively on OpenBSD using a system-installed Chromium browser and a small
+compatibility patch for Playwright.  After installing dependencies, apply the
+patch before building collector.
+
+    yarn install
+    patch -p1 < patches/playwright-core-1.62.1-openbsd.patch
+    yarn build
+
+Set chromiumPath in the collector configuration to the path of your Chromium
+executable.  The patch modifies Playwright's cache directory resolution to
+accommodate OpenBSD.  Note however that support on OpenBSD is experimental.
+The patch is specific to Playwright 1.62.1 and must be reapplied after
+reinstalling the dependency.
+
 collector is built from small, focused modules with explicit data flow and
 structured output.  The implementation favors simple control flow, observable
 state and independently testable components.
