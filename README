@@ -85,7 +85,11 @@ An optional output directory can be supplied:
     collector --config <file> --output <directory>
 
 The configuration can specify HTTP headers that are added to requests made by
-the browser.  It can also specify rate limiting as requests per second, or more
+the browser.  Set User-Agent in headers to configure both the HTTP User-Agent
+header and navigator.userAgent.  The User-Agent header name is matched
+case-insensitively.
+
+The configuration can also specify rate limiting as requests per second, or more
 precisely the maximum sustained rate of intentional page navigations for the
 entire collection run.  Browser-generated requests such as scripts, stylesheets
 and other resources are not individually rate limited.

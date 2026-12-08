@@ -18,6 +18,7 @@
         ]
     },
     "headers": {
+        "User-Agent": "Collector/1.0",
         "X-Collector": "collector"
     },
     "rateLimit": {

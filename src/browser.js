@@ -13,8 +13,21 @@ export async function createPage(context) {
 
 
 export async function createContext(browser, headers, authState) {
+    let userAgent
+    const extraHTTPHeaders = Object.fromEntries(
+        Object.entries(headers).filter(([name, value]) => {
+            if (name.toLowerCase() === 'user-agent') {
+                userAgent = value
+                return false
+            }
+
+            return true
+        })
+    )
+
     const context = await browser.newContext({
-        extraHTTPHeaders: headers,
+        extraHTTPHeaders,
+        userAgent,
         ...(authState
             ? { storageState: authState.storageState }
             : {})
